@@ -9,9 +9,9 @@ public class TraversalPractice {
    */
   public static void printOddNodes(Node<Integer> node) {
     if (node == null) return;
-    if (node.value%2 == 0) System.out.println(node.value);
     printOddNodes(node.left);
     printOddNodes(node.right);
+    if (node.value % 2 != 0) System.out.println(node.value);
   }
 
   /**
