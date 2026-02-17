@@ -36,7 +36,10 @@ public class TraversalPractice {
    */
   public static int treeSum(Node<Integer> node) {
     if (node == null) return 0;
-    return treeSum(node.left) + treeSum(node.right);
+    int left = treeSum(node.left);
+    int right = treeSum(node.right);
+    int value = node.value + left + right;
+    return value;
   }
 
   /**
@@ -49,6 +52,13 @@ public class TraversalPractice {
    * @return the max value
    */
   public static int maxVal(Node<Integer> node) {
+    if (node != null) {
+      int left = maxVal(node.left);
+      int right = maxVal(node.right);
+      if (left > right && left > node.value) return left;
+      if (right > left && right > node.value) return right;
+      if (node.value > right && node.value > left) return node.value;
+    }
     return 0;
   }
 
