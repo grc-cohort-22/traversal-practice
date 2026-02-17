@@ -8,7 +8,10 @@ public class TraversalPractice {
    * @param node The root of the tree to print
    */
   public static void printOddNodes(Node<Integer> node) {
-
+    if (node == null) return;
+    printOddNodes(node.left);
+    printOddNodes(node.right);
+    if (node.value % 2 != 0) System.out.println(node.value);
   }
 
   /**
@@ -20,7 +23,11 @@ public class TraversalPractice {
    * @param node The root of the tree to print
    */
   public static <T> void printNodesWithOneChild(Node<T> node) {
-    
+    if(node == null) return;
+    if((node.right != null || node.left != null) && !(node.left != null && node.right != null)) 
+        System.out.println(node.value);
+    printNodesWithOneChild(node.left);
+    printNodesWithOneChild(node.right);
   }
 
     /**
@@ -32,7 +39,11 @@ public class TraversalPractice {
    * @return the sum 
    */
   public static int treeSum(Node<Integer> node) {
-    return 0;
+    if (node == null) return 0;
+    int left = treeSum(node.left);
+    int right = treeSum(node.right);
+    int value = node.value + left + right;
+    return value;
   }
 
   /**
@@ -45,6 +56,13 @@ public class TraversalPractice {
    * @return the max value
    */
   public static int maxVal(Node<Integer> node) {
+    if (node != null) {
+      int left = maxVal(node.left);
+      int right = maxVal(node.right);
+      if (left > right && left > node.value) return left;
+      if (right > left && right > node.value) return right;
+      if (node.value > right && node.value > left) return node.value;
+    }
     return 0;
   }
 
@@ -58,7 +76,13 @@ public class TraversalPractice {
    * @return The number of levels in the tree
    */
   public static <T> int numLevels(Node<T> node) {
-    return 0;
+    if(node == null) {
+      return 0;
+    }
+
+    int leftLevels = numLevels(node.left);
+    int rightLevels = numLevels(node.right);
+    return 1 + Math.max(leftLevels, rightLevels);
   }
 
   public static void main(String[] args) {
@@ -72,7 +96,11 @@ public class TraversalPractice {
 
      // Replace the below line to create a tree 
      // as represented in the diagram above
-     Node<Integer> smallTree = null;
+     Node<Integer> smallTree = new Node<Integer>(99, 
+      new Node<>(45, 
+        new Node<>(9, null, null), new Node<>(5, null, null)),
+      new Node<>(82, null, new Node<>(16, null, null)));
+
 
 
     /*
