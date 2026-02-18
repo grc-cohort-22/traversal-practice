@@ -8,7 +8,12 @@ public class TraversalPractice {
    * @param node The root of the tree to print
    */
   public static void printOddNodes(Node<Integer> node) {
-
+    if (node == null) return;
+    printOddNodes(node.left);
+    printOddNodes(node.right);
+    if (node.value % 2 == 1) {
+      System.out.println(node.value);
+    }
   }
 
   /**
@@ -20,7 +25,17 @@ public class TraversalPractice {
    * @param node The root of the tree to print
    */
   public static <T> void printNodesWithOneChild(Node<T> node) {
-    
+    if(node == null) {
+      return;
+    }
+    // print value
+    if ((node.left == null && node.right != null) || (node.right == null && node.left != null)) {
+      System.out.println(node.value);
+    }
+    // traverse left
+    printNodesWithOneChild(node.left);
+    // traverse right
+    printNodesWithOneChild(node.right);
   }
 
     /**
@@ -32,7 +47,14 @@ public class TraversalPractice {
    * @return the sum 
    */
   public static int treeSum(Node<Integer> node) {
-    return 0;
+    if (node == null) {
+      return 0;
+    }
+    int leftCount = treeSum(node.left);
+    int rightCount = treeSum(node.right);
+    int overallCount = leftCount + rightCount + node.value;
+
+    return overallCount;
   }
 
   /**
@@ -45,7 +67,17 @@ public class TraversalPractice {
    * @return the max value
    */
   public static int maxVal(Node<Integer> node) {
-    return 0;
+    if (node == null) {
+      return 0;
+    }
+    
+    if ((maxVal(node.left) > node.value) && (maxVal(node.left) > maxVal(node.right))) {
+      return maxVal(node.left);
+    } else if ((maxVal(node.right) > node.value) && (maxVal(node.right) > maxVal(node.left))) {
+      return maxVal(node.right);
+    }
+    return node.value;
+
   }
 
   /**
@@ -58,7 +90,18 @@ public class TraversalPractice {
    * @return The number of levels in the tree
    */
   public static <T> int numLevels(Node<T> node) {
-    return 0;
+    if (node == null) {
+      return 0;
+    }
+
+    if (1 + numLevels(node.left) > 1 + numLevels(node.right)){
+      return 1 + numLevels(node.left);
+    }
+    if (1 + numLevels(node.left) < 1 + numLevels(node.right)){
+      return 1 + numLevels(node.right);
+    }
+
+    return numLevels(node.left) + 1;
   }
 
   public static void main(String[] args) {
