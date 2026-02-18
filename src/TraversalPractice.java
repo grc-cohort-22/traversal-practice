@@ -1,3 +1,5 @@
+
+
 public class TraversalPractice {
   
   /**
@@ -8,8 +10,16 @@ public class TraversalPractice {
    * @param node The root of the tree to print
    */
   public static void printOddNodes(Node<Integer> node) {
+    if (node == null) return;
+    printOddNodes(node.left);
+    printOddNodes(node.right);
 
+    if (node.value % 2 != 0) {
+      System.out.println(node.value);
+    }
+      
   }
+
 
   /**
    * Prints the values of the nodes that have exactly one child in a tree.
@@ -19,10 +29,22 @@ public class TraversalPractice {
    * @param <T> The type of value the nodes hold
    * @param node The root of the tree to print
    */
-  public static <T> void printNodesWithOneChild(Node<T> node) {
-    
-  }
+  public static <T> void printNodesWithOneChild(Node<T> node) { 
+    if (node == null) return;
 
+    // check for one child in both sides
+    if ((node.left == null && node.right != null) ||  (node.left != null && node.right == null)) {
+        System.out.println(node.value);
+    }
+
+    // Recurse on left and right children
+    printNodesWithOneChild(node.left);
+    printNodesWithOneChild(node.right);
+}
+
+     
+
+  
     /**
    * Returns the sum of the values of all nodes in a tree.
    * Edge Case:
@@ -32,7 +54,12 @@ public class TraversalPractice {
    * @return the sum 
    */
   public static int treeSum(Node<Integer> node) {
-    return 0;
+    
+    if(node == null) return 0;
+    int sumAllNodes = treeSum(node.left ) + treeSum(node.right) + node.value;
+
+  
+    return sumAllNodes;
   }
 
   /**
@@ -44,9 +71,27 @@ public class TraversalPractice {
    * @param node The root of the tree
    * @return the max value
    */
-  public static int maxVal(Node<Integer> node) {
-    return 0;
-  }
+  public static int maxVal(Node<Integer> node) { 
+    if (node == null) return 0;
+
+      int max = node.value; // right now this is the max then:
+
+    int leftMax = maxVal(node.left); // find max in left
+    int rightMax = maxVal(node.right); // find max in right
+
+    if (leftMax > max) {
+        max = leftMax;
+    }
+
+    if (rightMax > max) {
+        max = rightMax;
+    }
+
+    return max;
+}
+  
+
+
 
   /**
    * Returns the number of levels in the tree.
@@ -57,11 +102,20 @@ public class TraversalPractice {
    * @param node The root of the tree
    * @return The number of levels in the tree
    */
-  public static <T> int numLevels(Node<T> node) {
-    return 0;
+  public static <T> int numLevels(Node<T> node) { 
+    if(node == null) return 0;
+
+    int leftLevels = numLevels(node.left);
+    int rightlevels = numLevels(node.right);
+
+
+
+    return Math.max(leftLevels, rightlevels)+ 1;
   }
 
-  public static void main(String[] args) {
+
+
+  public static void main(String[] args) { 
     /*
      *         99
      *       /    \
@@ -72,7 +126,15 @@ public class TraversalPractice {
 
      // Replace the below line to create a tree 
      // as represented in the diagram above
-     Node<Integer> smallTree = null;
+     Node<Integer> smallTree = new Node<Integer>(99, null, null);// main root, start here
+      smallTree.left = new Node<>(45, null, null);   // left child of 99
+      smallTree.left.left = new Node<>(9,null, null);//left child of 45
+      smallTree.left.right = new Node<>(5, null, null);// right child of 45
+      smallTree.right = new Node<>(82, null, null); // right child of 99
+      smallTree.right.right = new Node<> (16, null, null); // right child of 82
+
+              
+     //System.out.println(treeSum(smallTree));
 
 
     /*
@@ -85,18 +147,20 @@ public class TraversalPractice {
      *   3    19   25     76
     */
 
-    Node<Integer> largeTree = new Node<>(42,
-        new Node<>(17, // 17 is left child of 42
-                new Node<>(9, // 9 is the left child of 17
-                        new Node<>(3, null, null), // 3 is the left child of 9
-                        null), // no right child of 9
-                new Node<>(21, // 21 is the right child of 17
-                        new Node<>(19, null, null), // 19 is the left child of 21
-                        new Node<>(25, null, null))), // 25 is the right child of 21
-        new Node<>(63, // 63 is right child of 42
-                null, // no left child of 63
-                new Node<>(87, // 87 is right child of 63
-                        new Node<>(76, null, null), // 76 is the left child of 87
-                        null))); // no right child of 87
+    Node<Integer> largeTree = new Node<Integer>(42, null, null);
+    largeTree.left = new Node<>(17,null, null); // 17 is left child of 42
+      largeTree.left.left = new Node<>(9, null, null); // 9 is the left child of 17
+      largeTree.left.left.left = new Node<>(3, null, null);// 3 is the left child of 9
+                        //null), // no right child of 9
+      largeTree.left.right = new Node<>(21,null, null); // 21 is the right child of 17
+      largeTree.left.right.left = new Node<>(19, null, null); // 19 is the left child of 21
+      largeTree.left.right.right = new Node<>(25, null, null); // 25 is the right child of 21
+      largeTree.right = new Node<>(63, null, null); // 63 is right child of 42
+                //null, // no left child of 63
+      largeTree.right.right = new Node<>(87, null, null);// 87 is right child of 63
+      largeTree.right.right.left = new Node<>(76, null, null);// 76 is the left child of 87
+                       // null))); // no right child of 87
+
+                  System.out.println(maxVal(largeTree));
   }
 }
